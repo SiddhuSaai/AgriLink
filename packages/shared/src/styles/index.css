@@ -1,0 +1,400 @@
+@import "@fontsource/geist-sans/400.css";
+@import "@fontsource/geist-sans/500.css";
+@import "@fontsource/geist-sans/600.css";
+@import "@fontsource/geist-sans/700.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ──────────────────────────────────────────────────────
+   OKLCH throughout for perceptually-even ramps. Dark is the default theme;
+   [data-theme="light"] overrides. Brand hue ~152 = MongoDB green, deliberate
+   nod to the sponsor, not just an aesthetic pick. */
+:root {
+  --header-height: 64px;
+  --dur-state: 100ms;
+  --dur-surface: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --color-brand-50: oklch(0.96 0.03 152);
+  --color-brand-100: oklch(0.91 0.07 152);
+  --color-brand-200: oklch(0.85 0.12 152);
+  --color-brand-300: oklch(0.78 0.17 152);
+  --color-brand-400: oklch(0.72 0.19 152);
+  --color-brand-500: oklch(0.64 0.19 152);
+  --color-brand-600: oklch(0.54 0.17 152);
+  --color-brand-700: oklch(0.44 0.14 152);
+  --color-brand-900: oklch(0.20 0.06 152);
+
+  --color-bg-primary: oklch(0.09 0.01 160);
+  --color-bg-secondary: oklch(0.12 0.015 160);
+  --color-bg-card: oklch(0.14 0.018 160);
+  --color-bg-card-hover: oklch(0.17 0.022 160);
+  --color-bg-elevated: oklch(0.20 0.025 160);
+
+  --color-text-primary: oklch(0.97 0.00 0);
+  --color-text-secondary: oklch(0.72 0.02 160);
+  --color-text-muted: oklch(0.52 0.02 160);
+  --color-on-brand: oklch(0.12 0.02 152);
+
+  --overlay-3: oklch(1 0 0 / 0.03);
+  --overlay-5: oklch(1 0 0 / 0.05);
+  --overlay-8: oklch(1 0 0 / 0.08);
+  --overlay-10: oklch(1 0 0 / 0.10);
+  --overlay-16: oklch(1 0 0 / 0.16);
+  --overlay-25: oklch(1 0 0 / 0.25);
+
+  --color-border: var(--overlay-10);
+  --color-border-hover: oklch(0.6 0.15 152 / 0.5);
+  --color-focus: var(--color-brand-400);
+
+  /* Brand green used as TEXT on a page/card background — the one brand token
+     that has to differ per theme. A single fixed green can't serve both: the
+     brand-400 that reads bright on the dark card sits at ~2.3:1 on white,
+     under half of what AA asks for. Dark keeps brand-400 (8.6:1 on the card),
+     light steps down to brand-600 (4.6:1 on white). Use this instead of a
+     literal --color-brand-N for any green label/link on a plain surface. */
+  --color-brand-text: var(--color-brand-400);
+
+  --color-success: oklch(0.72 0.19 152);
+  --color-warning: oklch(0.80 0.15 85);
+  --color-danger: oklch(0.65 0.22 25);
+  --color-success-soft: oklch(0.72 0.19 152 / 0.15);
+  --color-warning-soft: oklch(0.80 0.15 85 / 0.15);
+  --color-danger-soft: oklch(0.65 0.22 25 / 0.15);
+  --color-danger-border: oklch(0.65 0.22 25 / 0.35);
+
+  --glow-brand: oklch(0.64 0.19 152 / 0.18);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.3), 0 12px 32px -12px oklch(0 0 0 / 0.5);
+}
+
+[data-theme="light"] {
+  --color-bg-primary: oklch(0.985 0.003 160);
+  --color-bg-secondary: oklch(0.97 0.005 160);
+  --color-bg-card: oklch(1 0 0);
+  --color-bg-card-hover: oklch(0.96 0.006 160);
+  --color-bg-elevated: oklch(1 0 0);
+
+  --color-text-primary: oklch(0.18 0.01 160);
+  --color-text-secondary: oklch(0.40 0.015 160);
+  --color-text-muted: oklch(0.56 0.01 160);
+
+  --overlay-3: oklch(0 0 0 / 0.03);
+  --overlay-5: oklch(0 0 0 / 0.05);
+  --overlay-8: oklch(0 0 0 / 0.07);
+  --overlay-10: oklch(0 0 0 / 0.09);
+  --overlay-16: oklch(0 0 0 / 0.14);
+  --overlay-25: oklch(0 0 0 / 0.22);
+
+  --color-border-hover: oklch(0.6 0.15 152 / 0.45);
+  --color-brand-text: var(--color-brand-600);
+  --shadow-card: 0 1px 2px oklch(0 0 0 / 0.06), 0 12px 32px -16px oklch(0 0 0 / 0.18);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: "Geist Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+code,
+pre,
+kbd {
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+/* ── Indic script support ─────────────────────────────────────────────────
+   Geist Sans has no Tamil, Devanagari or Telugu glyphs at all. Without a
+   fallback the browser picks whatever it likes per-glyph, which on a fresh
+   machine means inconsistent, often badly-hinted faces mid-sentence.
+
+   System fonts rather than @fontsource packages, on purpose: every target
+   platform already ships good faces for all three scripts (macOS: * Sangam
+   MN + Kohinoor, Windows: Nirmala UI/Latha/Gautami, Android/ChromeOS: Noto),
+   so this costs zero bytes, zero npm dependencies and — the part that
+   actually matters for a rural user on a slow connection — zero webfont
+   round-trips before text is readable. Geist Sans stays FIRST in each stack
+   so Latin text (numbers, ₹, brand name, any code-mixed English word left
+   untranslated by the glossary) still renders in the design's own typeface.
+
+   Keyed off [data-script], set on <html> by I18nProvider. Selecting on
+   `html` rather than `body` so it also covers anything portalled outside it.
+
+   Indic scripts stack marks above and below the baseline, so they clip or
+   crowd at the tight leading Latin tolerates — hence the slightly looser
+   line-height. Applied to the root only, so every relative unit inherits it
+   and no component needs a per-language override. */
+html[data-script="tamil"] body {
+  font-family: "Geist Sans", "Noto Sans Tamil", "Tamil Sangam MN", "Nirmala UI", "Latha", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+html[data-script="devanagari"] body {
+  font-family: "Geist Sans", "Noto Sans Devanagari", "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Mangal",
+    system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+html[data-script="telugu"] body {
+  font-family: "Geist Sans", "Noto Sans Telugu", "Kohinoor Telugu", "Telugu Sangam MN", "Nirmala UI", "Gautami", system-ui,
+    sans-serif;
+  line-height: 1.6;
+}
+
+/* Tamil, Devanagari and Telugu have no letter case, so Latin-typographic
+   tricks applied to them are at best inert and at worst harmful: `uppercase`
+   does nothing, and the wide `tracking-*` that goes with a small-caps label
+   pulls conjunct clusters apart into unreadable pieces. Several shared
+   components use exactly that combination for section eyebrows
+   ("SHOP BY CATEGORY", "MY ACCOUNT"), so neutralise it globally for Indic
+   rather than hunting down every call site — the Latin rendering is
+   untouched because this only matches when [data-script] is non-Latin. */
+html:not([data-script="latin"]) .uppercase,
+html:not([data-script="latin"]) [class*="tracking-wide"] {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+::selection {
+  background: var(--color-brand-500);
+  color: var(--color-on-brand);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--overlay-16);
+  border-radius: 999px;
+  border: 2px solid var(--color-bg-primary);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--overlay-25);
+}
+
+/* Opt-in, not a global reset: rails that supply their own scroll affordance
+   (arrow buttons, edge fades) hide the native bar entirely rather than
+   showing both. Class selector outranks the bare ::-webkit-scrollbar above
+   on specificity alone, so this always wins without needing @layer. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* @layer base, not a bare rule: Tailwind's layer order (base < utilities)
+   guarantees any element's own `outline-none` utility cleanly wins here
+   regardless of source order or matching specificity — a bare rule placed
+   after @tailwind utilities would otherwise still win by source order and
+   double up with a component's own focus border/ring treatment. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* ── Shared utility classes ── */
+.section-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 5vw, 2rem);
+}
+
+.glass {
+  background: var(--overlay-5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+}
+
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  border-radius: 1.25rem;
+}
+
+.card-hover {
+  transition: background var(--dur-surface) var(--ease-out), border-color var(--dur-surface) var(--ease-out), transform var(--dur-surface) var(--ease-out);
+}
+.card-hover:hover {
+  background: var(--color-bg-card-hover);
+  border-color: var(--color-border-hover);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-brand-300), var(--color-brand-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.md p {
+  margin-bottom: 0.6em;
+}
+.md p:last-child {
+  margin-bottom: 0;
+}
+.md ul,
+.md ol {
+  margin: 0.4em 0 0.6em 1.25em;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md a {
+  color: var(--color-brand-400);
+  text-underline-offset: 2px;
+  text-decoration: underline;
+}
+.md code {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  background: var(--overlay-8);
+  padding: 0.1em 0.35em;
+  border-radius: 0.35em;
+  font-size: 0.85em;
+}
+.md pre {
+  background: var(--overlay-8);
+  padding: 0.75em 1em;
+  border-radius: 0.75em;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+.md pre code {
+  background: none;
+  padding: 0;
+}
+.md strong {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* A mask-image fades the WHOLE element's paint output, not just its
+   background-image — so this must only ever be used on its own decorative
+   layer (absolute + inset-0 + pointer-events-none), never on an element that
+   also contains real foreground content, or the content fades out with it. */
+/* Plain CSS animation, deliberately not framer-motion: this fires on DOM
+   insertion unconditionally, with no dependency on a mount effect running
+   correctly — the mechanism that occasionally left search results stuck at
+   opacity:0 after a fast-refresh cycle in dev. */
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-result-in {
+  animation: result-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Toast / snackbar motion ──
+   Plain CSS for the same reason as .animate-result-in above: these mount
+   asynchronously in response to an action, and a mount-triggered framer-motion
+   variant is exactly the pattern that has been observed failing to fire after
+   a Fast Refresh cycle. A CSS animation runs unconditionally on DOM insertion.
+
+   Toasts enter from the top on mobile (where the stack is top-centre) and the
+   translate reads correctly at the top-right on desktop too, so one keyframe
+   covers both placements. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+@keyframes snack-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-toast-in {
+  animation: toast-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-toast-out {
+  animation: toast-out 0.16s ease-in both;
+}
+.animate-snack-in {
+  animation: snack-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect a user's reduced-motion preference: feedback still appears and
+   disappears, it just doesn't slide. Opacity-only keeps the state change
+   perceivable without the vestibular trigger a transform can cause. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-toast-in,
+  .animate-toast-out,
+  .animate-snack-in,
+  .animate-result-in {
+    animation-duration: 0.01s;
+    animation-name: fade-only;
+  }
+  @keyframes fade-only {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+.dot-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(var(--overlay-10) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 40%, transparent 100%);
+}
