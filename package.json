@@ -1,0 +1,31 @@
+{
+  "name": "agrilink",
+  "private": true,
+  "version": "0.2.0",
+  "workspaces": [
+    "server",
+    "apps/farmer",
+    "apps/buyer",
+    "apps/admin"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "concurrently -n server,farmer,buyer,admin -c green,cyan,magenta,yellow \"npm run dev --workspace=server\" \"npm run dev --workspace=apps/farmer\" \"npm run dev --workspace=apps/buyer\" \"npm run dev --workspace=apps/admin\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:farmer": "npm run dev --workspace=apps/farmer",
+    "dev:buyer": "npm run dev --workspace=apps/buyer",
+    "dev:admin": "npm run dev --workspace=apps/admin",
+    "create-indexes": "npm run create-indexes --workspace=server",
+    "check-indexes": "npm run check-indexes --workspace=server",
+    "bootstrap:admin": "npm run bootstrap:admin --workspace=server",
+    "reset-db": "npm run reset-db --workspace=server",
+    "test:cache": "node packages/shared/src/lib/queryCache.test.mjs",
+    "build": "npm run build --workspace=apps/farmer && npm run build --workspace=apps/buyer && npm run build --workspace=apps/admin",
+    "migrate": "npm run migrate --workspace=server",
+    "translate-content": "npm run translate-content --workspace=server",
+    "check-i18n": "node scripts/checkI18n.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

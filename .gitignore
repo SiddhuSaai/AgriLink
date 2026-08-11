@@ -1,0 +1,22 @@
+node_modules/
+.env
+.env.local
+*.local
+
+# build output
+apps/*/dist/
+server/dist/
+
+# logs
+npm-debug.log*
+*.log
+
+# OS
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+
+# local model cache (transformers.js)
+server/.cache/
