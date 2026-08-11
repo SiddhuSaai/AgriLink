@@ -1,0 +1,69 @@
+### AgriLink backend — Render Blueprint
+#
+# The Express server (server/) needs a persistent, long-running process — it
+# depends on MongoDB change streams and Server-Sent Events for live order and
+# offer updates, neither of which can run on a stateless serverless platform
+# like Vercel. Render's free web-service tier runs a normal `node` process,
+# which is exactly what this code already assumes (no code changes needed).
+#
+# Setup:
+#   1. Render dashboard → New → Blueprint → connect this GitHub repo.
+#   2. Render reads this file and proposes one service — review and deploy.
+#   3. Fill in the env vars marked `sync: false` below in the Render
+#      dashboard after the first deploy (Render won't invent secrets for you).
+#
+# Note: Render's free tier spins the service down after ~15 minutes of
+# inactivity — the first request after a gap takes 30-60s to wake it back up
+# (plus a few extra seconds on the very first boot while the local embedding
+# model downloads). Fine for a hackathon demo if you "wake" it a minute
+# before presenting; if you need zero cold starts, the same code deploys
+# unchanged to Railway or Fly.io instead.
+
+services:
+  - type: web
+    name: agrilink-server
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      # Required — server refuses to boot without these two.
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+
+      # Comma-separated. Set this to your three deployed Vercel app URLs
+      # once you have them (no trailing slashes) — CORS blocks everything
+      # else. Safe to leave the local dev ports out entirely in production.
+      - key: CLIENT_ORIGIN
+        sync: false
+
+      # Admin bootstrap — read by `npm run bootstrap:admin`, not by the
+      # server itself, but set them here so that script can be run against
+      # this deployment (e.g. via Render's shell) without editing files.
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+
+      # OTP — demo mode pins the code and returns it to the client so a
+      # judge/tester is never stuck without a real SMS provider wired up.
+      - key: OTP_DEMO_MODE
+        value: "true"
+      - key: OTP_DEMO_CODE
+        value: "123456"
+      - key: OTP_TTL_SECONDS
+        value: "300"
+
+      # AI — local by default, zero external dependency. Leave the Gemini
+      # key blank unless you deliberately want the pluggable cloud path.
+      - key: EMBEDDING_PROVIDER
+        value: "local"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-2.0-flash"
