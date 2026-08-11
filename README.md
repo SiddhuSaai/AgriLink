@@ -26,9 +26,9 @@
 
 | App | Who it's for | Live URL |
 |---|---|---|
-| 🧑‍🌾 **Farmer App** | List produce, manage orders, sales dashboard | 🚧 *add link after deploy* |
-| 🛒 **Buyer Storefront** | Browse, search, cart, checkout, offers | 🚧 *add link after deploy* |
-| 🛡️ **Admin Panel** | Verify farmers, moderate listings, platform stats | 🚧 *add link after deploy* |
+| 🧑‍🌾 **Farmer App** | List produce, manage orders, sales dashboard |  *https://agri-link-farmer.vercel.app/* |
+| 🛒 **Buyer Storefront** | Browse, search, cart, checkout, offers |  *https://agri-link-buyer.vercel.app/* |
+| 🛡️ **Admin Panel** | Verify farmers, moderate listings, platform stats |  *https://agri-link-admin.vercel.app/* |
 
 > All three are independent deployments of the same codebase, sharing one MongoDB Atlas cluster and one Express API.
 
