@@ -7,7 +7,7 @@ DSCE (Dhanalakshmi Srinivasan College of Engineering) x SmartBridge, MongoDB-spo
 - **Start:** 2026-08-11, 2:30 PM IST
 - **End:** 2026-08-12, 9:00 AM IST (~18.5 hours)
 - Cash prizes: 1st ₹30K, 2nd ₹20K, 3rd ₹15K, consolation ₹5K each.
-- Solo participant (Saai Siddharth).
+- Team of two: Saai Siddharth T (core development) and Jacab Welvin Antony.
 
 ## Problem statement (official — this is what's graded)
 
@@ -431,7 +431,7 @@ Pages are thin: call a hook, hook calls `api.{get,post,put,del}`, nothing fetche
 
 ## Key architecture decisions & why
 
-- **JS, not TS**, on both ends — solo dev, tight clock.
+- **JS, not TS**, on both ends — small team, tight clock.
 - **Hand-rolled i18n engine, not react-i18next** — see "Multilingual" above. ~40 lines against a large dependency + a second config format, because `Intl.PluralRules`/`Intl.NumberFormat`/`Intl.RelativeTimeFormat` already do the genuinely hard parts (Hindi putting 0 in the "one" plural category, the Indian 12,34,567 lakh grouping, "3 दिन पहले") correctly and for free.
 - **Content translation is a glossary at write time, not an API at read time** — deterministic, offline, instant, zero cost per listing, and it stores its own honesty metric (`translationCoverage`). Same reasoning as `llm.js` and the Fair Price Negotiator: nothing in the demo path can be rate-limited, cost money, or go down.
 - **System Indic fonts, not `@fontsource` packages** — Geist Sans has no Tamil/Devanagari/Telugu glyphs, but every target platform already ships good faces for all three (macOS `* Sangam MN`/Kohinoor, Windows Nirmala UI/Latha/Gautami, Android Noto). Zero bytes, zero dependencies, and — the part that matters for a rural user on a slow connection — zero webfont round-trips before text is readable. Geist stays first in each stack so Latin/numerals still render in the design's own face.

@@ -18,7 +18,7 @@
   <img alt="Apps" src="https://img.shields.io/badge/Apps-Farmer%20%C2%B7%20Buyer%20%C2%B7%20Admin-informational?style=flat-square">
 </p>
 
-<p align="center">Built solo, end-to-end, for the <strong>DSCE × SmartBridge — MongoDB Tech-Odyssey Hackathon</strong>.</p>
+<p align="center">Built end-to-end by a two-person team for the <strong>DSCE × SmartBridge — MongoDB Tech-Odyssey Hackathon</strong>.</p>
 
 ---
 
@@ -68,8 +68,8 @@ A farmer or buyer in a tier-2/tier-3 district often can't read English comfortab
 **5. Full CRUD, real auth, real RBAC, genuinely responsive UI — the required checklist, done properly.**
 Phone + OTP login for farmers/buyers (matching how this demographic actually signs up), email + password for admin, server-side role enforcement on every route, and a UI that was verified at mobile, tablet, and desktop breakpoints — not just designed for one.
 
-**6. Built solo, in one ~18.5-hour sitting.**
-Three independently deployable frontends, one backend, one database, shipped end-to-end — including the depth of the MongoDB feature list below — by a single developer in a single overnight hackathon window.
+**6. Built by a two-person team, in one ~18.5-hour sitting.**
+Three independently deployable frontends, one backend, one database, shipped end-to-end — including the depth of the MongoDB feature list below — in a single overnight hackathon window.
 
 ---
 
@@ -229,9 +229,9 @@ A 150+ assertion end-to-end suite that drives the same HTTP API the three fronte
 
 ---
 
-## 👤 Author
+## 👥 Team
 
-Built solo by **Saai Siddharth** ([@SiddhuSaai](https://github.com/SiddhuSaai)) for the **DSCE × SmartBridge MongoDB Tech-Odyssey Hackathon**.
+Built by **Saai Siddharth T** ([@SiddhuSaai](https://github.com/SiddhuSaai)) — core development — and **Jacab Welvin Antony**, for the **DSCE × SmartBridge MongoDB Tech-Odyssey Hackathon**.
 
 ---
 
